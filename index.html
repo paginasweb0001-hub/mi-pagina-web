@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nikola Tesla — El Mago de la Electricidad</title>
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tu hoja de estilos -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════
+       CANVAS: rayo animado de fondo
+  ══════════════════════════════════ -->
+  <canvas id="lightning-canvas"></canvas>
+
+  <!-- ══════════════════════════════════
+       BARRA DE NAVEGACIÓN
+  ══════════════════════════════════ -->
+  <nav class="navbar">
+    <span class="nav-logo">⚡ Tesla</span>
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#biografia">Biografía</a></li>
+      <li><a href="#cronologia">Cronología</a></li>
+      <li><a href="#inventos">Inventos</a></li>
+      <li><a href="#citas">Citas</a></li>
+      <li><a href="#legado">Legado</a></li>
+    </ul>
+  </nav>
+
+  <!-- ══════════════════════════════════
+       SECCIÓN HERO (portada principal)
+  ══════════════════════════════════ -->
+  <section class="hero" id="inicio">
+
+    <!-- Anillos decorativos que pulsan (Bobina de Tesla) -->
+    <div class="coil-ring"></div>
+    <div class="coil-ring"></div>
+    <div class="coil-ring"></div>
+    <div class="coil-ring"></div>
+
+    <!-- Año de vida -->
+    <p class="hero-year">1856 — 1943</p>
+
+    <!-- Nombre principal -->
+    <h1 class="hero-title">
+      <span class="glow" aria-hidden="true">Nikola Tesla</span>
+      Nikola Tesla
+    </h1>
+
+    <!-- Subtítulo -->
+    <p class="hero-subtitle">El Mago de la Electricidad</p>
+
+    <!-- Divisor decorativo con rayo SVG realista -->
+    <div class="hero-divider">
+      <!-- Rayo SVG realista (reemplaza el emoji anterior) -->
+      <svg class="bolt-svg" viewBox="0 0 60 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="glow-bolt">
+            <feGaussianBlur stdDeviation="2.5" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <linearGradient id="bolt-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%"   stop-color="#ffffff" stop-opacity="1"/>
+            <stop offset="40%"  stop-color="#7ad4ff" stop-opacity="1"/>
+            <stop offset="100%" stop-color="#0077aa" stop-opacity="0.6"/>
+          </linearGradient>
+        </defs>
+        <!-- Rama principal del rayo -->
+        <polyline
+          points="38,2 22,42 34,42 16,98 46,48 32,48 50,2"
+          fill="url(#bolt-grad)"
+          filter="url(#glow-bolt)"
+          stroke="#a0e8ff"
+          stroke-width="0.6"
+        />
+        <!-- Ramificación pequeña izquierda -->
+        <polyline
+          points="25,55 14,70 22,70"
+          fill="none"
+          stroke="#7ad4ff"
+          stroke-width="1"
+          stroke-opacity="0.6"
+          filter="url(#glow-bolt)"
+        />
+        <!-- Ramificación pequeña derecha -->
+        <polyline
+          points="36,48 50,60 42,60"
+          fill="none"
+          stroke="#7ad4ff"
+          stroke-width="1"
+          stroke-opacity="0.5"
+          filter="url(#glow-bolt)"
+        />
+      </svg>
+    </div>
+
+    <!-- Frase célebre -->
+    <p class="hero-quote">
+      "El presente es suyo, pero el futuro, por el que realmente he trabajado, es mío."
+    </p>
+
+    <!-- Indicador de scroll -->
+    <div class="scroll-hint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+      DESCUBRIR
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       CONTENIDO PRINCIPAL
+  ══════════════════════════════════ -->
+  <main>
+
+    <!-- ── SECCIÓN 1: BIOGRAFÍA ── -->
+    <section class="section" id="biografia">
+      <p class="section-label">BIOGRAFÍA</p>
+      <h2 class="section-title">¿Quién fue Tesla?</h2>
+
+      <p>
+        Nikola Tesla nació el 10 de julio de 1856 en Smilján, entonces parte del Imperio
+        Austro-Húngaro (actual Serbia). Fue un inventor, ingeniero eléctrico y visionario
+        cuya mente superaba los límites de su época.
+      </p>
+      <p>
+        Tesla habló ocho idiomas, tenía una memoria fotográfica extraordinaria y podía
+        visualizar sus inventos completos en su mente antes de construirlos. Pasó sus últimos
+        años solo en un hotel de Nueva York, soñando con transmitir energía inalámbrica
+        a todo el planeta.
+      </p>
+
+      <!-- Estadísticas -->
+      <div class="stats-row">
+        <div class="stat">
+          <span class="stat-number">300+</span>
+          <span class="stat-label">Patentes registradas</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">8</span>
+          <span class="stat-label">Idiomas que hablaba</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">1893</span>
+          <span class="stat-label">Iluminó la Feria Mundial</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECCIÓN 2: CRONOLOGÍA ── -->
+    <section class="section" id="cronologia">
+      <p class="section-label">CRONOLOGÍA</p>
+      <h2 class="section-title">Momentos que cambiaron el mundo</h2>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <p class="timeline-year">1882</p>
+          <h3>El motor de corriente alterna</h3>
+          <p>Mientras paseaba por un parque en Budapest, Tesla tuvo la visión completa
+            del motor de inducción de CA que revolucionaría la industria.</p>
+        </div>
+
+        <div class="timeline-item">
+          <p class="timeline-year">1888</p>
+          <h3>La Guerra de las Corrientes</h3>
+          <p>Tesla, respaldado por Westinghouse, enfrentó a Thomas Edison en la legendaria
+            "Guerra de las Corrientes". La corriente alterna (CA) venció a la continua (CC).</p>
+        </div>
+
+        <div class="timeline-item">
+          <p class="timeline-year">1891</p>
+          <h3>La Bobina de Tesla</h3>
+          <p>Inventó el transformador de alta frecuencia que produce rayos de electricidad
+            de alto voltaje, aún usado hoy en radios y televisores.</p>
+        </div>
+
+        <div class="timeline-item">
+          <p class="timeline-year">1899</p>
+          <h3>El laboratorio de Colorado Springs</h3>
+          <p>Construyó rayos artificiales de 40 metros de longitud y transmitió energía
+            inalámbrica encendiendo 200 bombillas a distancia.</p>
+        </div>
+
+        <div class="timeline-item">
+          <p class="timeline-year">1901</p>
+          <h3>La Torre Wardenclyffe</h3>
+          <p>Su proyecto más ambicioso: una torre para distribuir electricidad e información
+            de forma inalámbrica a todo el mundo. Fue destruida en 1917 por falta de fondos.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── SECCIÓN 3: INVENTOS ── -->
+    <section class="section" id="inventos">
+      <p class="section-label">LEGADO</p>
+      <h2 class="section-title">Inventos que nos rodean</h2>
+
+      <p>
+        Aunque Edison acaparó la fama durante décadas, el mundo que habitamos funciona
+        gracias a Tesla. Cada vez que enciendes una luz o usas WiFi, es su legado.
+      </p>
+
+      <div class="inventions-grid">
+
+        <div class="invention-card">
+          <span class="invention-icon">⚡</span>
+          <h3>Corriente Alterna (CA)</h3>
+          <p>El sistema eléctrico que alimenta prácticamente todos los hogares
+            y fábricas del planeta.</p>
+        </div>
+
+        <div class="invention-card">
+          <span class="invention-icon">📻</span>
+          <h3>Radio</h3>
+          <p>Tesla demostró la transmisión inalámbrica antes que Marconi. La Corte
+            Suprema de EE.UU. reconoció su autoría en 1943.</p>
+        </div>
+
+        <div class="invention-card">
+          <span class="invention-icon">🌀</span>
+          <h3>Motor de Inducción</h3>
+          <p>Presente en lavadoras, aspiradoras, compresores y prácticamente todos
+            los motores eléctricos modernos.</p>
+        </div>
+
+        <div class="invention-card">
+          <span class="invention-icon">💡</span>
+          <h3>Luz de Neón</h3>
+          <p>Tesla experimentó con tubos de gas iluminados por alta frecuencia,
+            antecedente directo de la iluminación fluorescente.</p>
+        </div>
+
+        <div class="invention-card">
+          <span class="invention-icon">🔋</span>
+          <h3>Control Remoto</h3>
+          <p>En 1898 demostró un barco controlado a distancia por radio ante el
+            asombro del público en Nueva York.</p>
+        </div>
+
+        <div class="invention-card">
+          <span class="invention-icon">🛰️</span>
+          <h3>Energía Inalámbrica</h3>
+          <p>Su sueño de transmitir electricidad sin cables es la base de la
+            carga inalámbrica actual y futuras redes de energía.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── SECCIÓN 4: CITAS ── -->
+    <section class="section" id="citas">
+      <p class="section-label">SUS PALABRAS</p>
+      <h2 class="section-title">La voz del genio</h2>
+
+      <div class="quote-block">
+        <p>Si quieres descubrir los secretos del universo, piensa en términos
+          de energía, frecuencia y vibración.</p>
+        <cite>— Nikola Tesla</cite>
+      </div>
+
+      <div class="quote-block">
+        <p>El día en que podamos enfocar el poder del pensamiento, obtendremos
+          más energía que en todos los ríos combinados del mundo.</p>
+        <cite>— Nikola Tesla</cite>
+      </div>
+    </section>
+
+    <!-- ── SECCIÓN 5: LEGADO ── -->
+    <section class="section" id="legado">
+      <p class="section-label">EL HOMBRE DETRÁS DEL MITO</p>
+      <h2 class="section-title">Genio olvidado, rescatado por la historia</h2>
+
+      <p>
+        Tesla murió el 7 de enero de 1943 solo, arruinado y casi olvidado en la
+        habitación 3327 del Hotel New Yorker. Sus papeles fueron confiscados por
+        el gobierno de EE.UU. y declarados secreto de Estado.
+      </p>
+      <p>
+        No obstante, la historia hizo justicia. Hoy su nombre lleva la unidad de
+        densidad de flujo magnético (Tesla), y Elon Musk bautizó con su nombre la
+        empresa de autos eléctricos más famosa del mundo.
+      </p>
+      <p>
+        Tesla no inventó solo gadgets: inventó el futuro. Y ese futuro somos nosotros.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════════
+       PIE DE PÁGINA
+  ══════════════════════════════════ -->
+  <footer>
+    Creado en honor a <span>Nikola Tesla</span> (1856–1943) &nbsp;·&nbsp;
+    El Mago de la Electricidad
+  </footer>
+
+  <!-- Tu archivo de JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>

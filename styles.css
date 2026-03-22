@@ -1,0 +1,627 @@
+/* ═══════════════════════════════════════════════════
+   TESLA PAGE — styles.css
+   Estructura:
+   1. Variables globales
+   2. Reset y base
+   3. Navbar
+   4. Hero
+   5. Secciones generales
+   6. Estadísticas
+   7. Cronología
+   8. Tarjetas de inventos
+   9. Citas
+   10. Footer
+   11. Animaciones
+   12. Responsive
+═══════════════════════════════════════════════════ */
+
+
+/* ─────────────────────────────────────
+   1. VARIABLES GLOBALES
+───────────────────────────────────── */
+:root {
+  --bg:        #050810;
+  --bg2:       #080d1a;
+  --blue:      #00c3ff;
+  --blue-dim:  #0077aa;
+  --white:     #e8eaf6;
+  --gold:      #c9a84c;
+  --arc:       #7ad4ff;
+  --nav-h:     64px; /* altura de la barra de navegación */
+}
+
+
+/* ─────────────────────────────────────
+   2. RESET Y BASE
+───────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* compensa la navbar fija al saltar a anclas */
+  scroll-padding-top: var(--nav-h);
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'EB Garamond', serif;
+  font-size: 18px;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+/* textura de ruido sutil */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 1;
+}
+
+
+/* ─────────────────────────────────────
+   3. CANVAS DE RAYOS (fondo)
+───────────────────────────────────── */
+#lightning-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.18;
+}
+
+
+/* ─────────────────────────────────────
+   4. NAVBAR
+───────────────────────────────────── */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-h);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3rem;
+  background: rgba(5, 8, 16, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 195, 255, 0.12);
+}
+
+.nav-logo {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1rem;
+  color: var(--blue);
+  letter-spacing: 0.1em;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: rgba(232, 234, 246, 0.55);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.25s;
+  position: relative;
+  padding-bottom: 4px;
+}
+
+/* subrayado animado al hacer hover */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: var(--blue);
+  transition: width 0.25s ease;
+}
+
+.nav-links a:hover {
+  color: var(--blue);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+
+/* ─────────────────────────────────────
+   5. HERO
+───────────────────────────────────── */
+.hero {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  padding-top: var(--nav-h); /* no quedar tapado por la navbar */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  padding-bottom: 4rem;
+  background: radial-gradient(
+    ellipse 80% 60% at 50% 30%,
+    rgba(0, 100, 200, 0.12) 0%,
+    transparent 70%
+  );
+  overflow: hidden;
+}
+
+/* línea inferior del hero */
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--blue-dim), transparent);
+}
+
+/* anillos pulsantes */
+.coil-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 195, 255, 0.08);
+  animation: pulse-ring 4s ease-in-out infinite;
+  pointer-events: none;
+}
+.coil-ring:nth-child(1) { width: 320px;  height: 320px;  animation-delay: 0s;   }
+.coil-ring:nth-child(2) { width: 520px;  height: 520px;  animation-delay: 0.8s; }
+.coil-ring:nth-child(3) { width: 720px;  height: 720px;  animation-delay: 1.6s; }
+.coil-ring:nth-child(4) { width: 920px;  height: 920px;  animation-delay: 2.4s; }
+
+/* año de vida */
+.hero-year {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.4em;
+  color: var(--blue);
+  opacity: 0.7;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 1s ease 0.2s both;
+}
+
+/* nombre principal */
+.hero-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(3rem, 10vw, 8rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  background: linear-gradient(160deg, #ffffff 20%, var(--arc) 50%, #4488cc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  animation: fadeUp 1s ease 0.4s both;
+}
+
+/* duplicado para efecto de brillo difuminado */
+.hero-title .glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #ffffff 20%, var(--arc) 50%, #4488cc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: blur(20px);
+  opacity: 0.4;
+  user-select: none;
+}
+
+.hero-subtitle {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(0.8rem, 2vw, 1.1rem);
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  margin-top: 1rem;
+  animation: fadeUp 1s ease 0.6s both;
+}
+
+/* ── DIVISOR CON RAYO SVG REALISTA ── */
+.hero-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2rem auto;
+  animation: fadeUp 1s ease 0.7s both;
+}
+
+/* líneas a los lados del rayo */
+.hero-divider::before,
+.hero-divider::after {
+  content: '';
+  display: block;
+  width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,195,255,0.5));
+}
+.hero-divider::after {
+  background: linear-gradient(90deg, rgba(0,195,255,0.5), transparent);
+}
+
+/* el SVG del rayo */
+.bolt-svg {
+  width: 32px;
+  height: 54px;
+  filter: drop-shadow(0 0 6px #00c3ff) drop-shadow(0 0 14px rgba(0,195,255,0.5));
+  animation: bolt-flicker 3s ease-in-out infinite;
+}
+
+.hero-quote {
+  max-width: 640px;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: rgba(232, 234, 246, 0.65);
+  animation: fadeUp 1s ease 0.9s both;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  opacity: 0.4;
+  animation: fadeUp 1s ease 1.5s both, bounce 2s ease 2.5s infinite;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+}
+.scroll-hint svg {
+  width: 20px;
+}
+
+
+/* ─────────────────────────────────────
+   6. MAIN Y SECCIONES
+───────────────────────────────────── */
+main {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 5rem 2rem;
+}
+
+.section {
+  margin-bottom: 6rem;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* clase añadida por JS cuando el elemento es visible */
+.section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section-label {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.5em;
+  color: var(--blue);
+  margin-bottom: 0.8rem;
+  opacity: 0.7;
+}
+
+.section-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: var(--white);
+  position: relative;
+  display: inline-block;
+}
+
+/* subrayado decorativo bajo el título de sección */
+.section-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 60%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue), transparent);
+}
+
+.section p {
+  color: rgba(232, 234, 246, 0.78);
+  margin-bottom: 1.2rem;
+  font-size: 1.05rem;
+}
+
+
+/* ─────────────────────────────────────
+   7. ESTADÍSTICAS
+───────────────────────────────────── */
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin: 2.5rem 0;
+}
+
+.stat {
+  flex: 1;
+  min-width: 140px;
+  text-align: center;
+  padding: 1.5rem;
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  background: rgba(201, 168, 76, 0.03);
+}
+
+.stat-number {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 2.5rem;
+  color: var(--gold);
+  display: block;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  color: rgba(232, 234, 246, 0.5);
+  text-transform: uppercase;
+  margin-top: 0.3rem;
+}
+
+
+/* ─────────────────────────────────────
+   8. CRONOLOGÍA
+───────────────────────────────────── */
+.timeline {
+  position: relative;
+  padding-left: 2.5rem;
+  margin-top: 2.5rem;
+}
+
+/* línea vertical de la cronología */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, var(--blue-dim), transparent);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 2.5rem;
+}
+
+/* punto en la línea de tiempo */
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -2rem;
+  top: 0.55rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 12px var(--blue), 0 0 24px rgba(0, 195, 255, 0.4);
+}
+
+.timeline-year {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.8rem;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  margin-bottom: 0.3rem;
+}
+
+.timeline-item h3 {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1rem;
+  color: var(--white);
+  margin-bottom: 0.4rem;
+}
+
+.timeline-item p {
+  font-size: 0.95rem;
+  color: rgba(232, 234, 246, 0.65);
+  margin: 0;
+}
+
+
+/* ─────────────────────────────────────
+   9. TARJETAS DE INVENTOS
+───────────────────────────────────── */
+.inventions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.invention-card {
+  background: rgba(0, 195, 255, 0.04);
+  border: 1px solid rgba(0, 195, 255, 0.12);
+  border-radius: 4px;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, background 0.3s, transform 0.3s;
+}
+
+.invention-card:hover {
+  border-color: rgba(0, 195, 255, 0.35);
+  background: rgba(0, 195, 255, 0.08);
+  transform: translateY(-4px);
+}
+
+/* destello de esquina */
+.invention-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at top left,
+    rgba(0, 195, 255, 0.06),
+    transparent 70%
+  );
+}
+
+.invention-icon {
+  font-size: 2rem;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.invention-card h3 {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.9rem;
+  color: var(--blue);
+  margin-bottom: 0.5rem;
+}
+
+.invention-card p {
+  font-size: 0.9rem;
+  color: rgba(232, 234, 246, 0.6);
+  margin: 0;
+}
+
+
+/* ─────────────────────────────────────
+   10. CITAS
+───────────────────────────────────── */
+.quote-block {
+  border-left: 3px solid var(--blue);
+  padding: 1.5rem 2rem;
+  background: rgba(0, 195, 255, 0.04);
+  margin: 2.5rem 0;
+  position: relative;
+}
+
+/* comilla decorativa grande */
+.quote-block::before {
+  content: '"';
+  position: absolute;
+  top: -1rem;
+  left: 1rem;
+  font-size: 5rem;
+  font-family: 'EB Garamond', serif;
+  color: var(--blue);
+  opacity: 0.2;
+  line-height: 1;
+}
+
+.quote-block p {
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--white);
+}
+
+.quote-block cite {
+  display: block;
+  margin-top: 0.8rem;
+  font-size: 0.85rem;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+}
+
+
+/* ─────────────────────────────────────
+   11. FOOTER
+───────────────────────────────────── */
+footer {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 3rem 2rem;
+  border-top: 1px solid rgba(0, 195, 255, 0.1);
+  color: rgba(232, 234, 246, 0.3);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+}
+
+footer span {
+  color: var(--blue);
+}
+
+
+/* ─────────────────────────────────────
+   12. ANIMACIONES
+───────────────────────────────────── */
+
+/* aparición desde abajo */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* anillos de la bobina */
+@keyframes pulse-ring {
+  0%, 100% { opacity: 0.06; transform: scale(1); }
+  50%       { opacity: 0.2;  transform: scale(1.02); }
+}
+
+/* rebote del scroll hint */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(6px); }
+}
+
+/* parpadeo del rayo SVG */
+@keyframes bolt-flicker {
+  0%, 100% { opacity: 1;    filter: drop-shadow(0 0 6px #00c3ff) drop-shadow(0 0 14px rgba(0,195,255,0.5)); }
+  45%       { opacity: 0.85; filter: drop-shadow(0 0 10px #00c3ff) drop-shadow(0 0 22px rgba(0,195,255,0.7)); }
+  47%       { opacity: 0.4;  filter: drop-shadow(0 0 3px #00c3ff); }
+  49%       { opacity: 1;    filter: drop-shadow(0 0 12px #fff) drop-shadow(0 0 24px #00c3ff); }
+  70%       { opacity: 0.9;  filter: drop-shadow(0 0 8px #00c3ff) drop-shadow(0 0 18px rgba(0,195,255,0.6)); }
+}
+
+
+/* ─────────────────────────────────────
+   13. RESPONSIVE (móviles)
+───────────────────────────────────── */
+@media (max-width: 640px) {
+
+  .navbar {
+    padding: 0 1.2rem;
+  }
+
+  .nav-links {
+    gap: 1rem;
+  }
+
+  .nav-links a {
+    font-size: 0.55rem;
+  }
+
+  .stats-row {
+    flex-direction: column;
+  }
+
+  .hero-divider::before,
+  .hero-divider::after {
+    width: 60px;
+  }
+}
